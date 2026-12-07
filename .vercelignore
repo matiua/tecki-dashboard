@@ -1,0 +1,12 @@
+.env
+.env.*
+credentials.json
+client_secret*.json
+token.json
+.state/
+.venv/
+tests/
+scripts/
+*.md
+.coverage
+public/app/icons

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/morning.py": {
+      "maxDuration": 60
+    },
+    "api/telegram.py": {
+      "maxDuration": 60
+    },
+    "api/app.py": {
+      "includeFiles": "dashboard/private/wardrobe.json",
+      "maxDuration": 60
+    },
+    "api/remind.py": {
+      "maxDuration": 60
+    },
+    "api/tick.py": {
+      "maxDuration": 30
+    },
+    "api/task.py": {
+      "maxDuration": 800
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/morning?slot=bst",
+      "schedule": "50 5 * * *"
+    },
+    {
+      "path": "/api/morning?slot=gmt",
+      "schedule": "50 6 * * *"
+    },
+    {
+      "path": "/api/remind",
+      "schedule": "0 8-20/2 * * *"
+    },
+    {
+      "path": "/api/tick",
+      "schedule": "*/5 * * * *"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/public/index.html"
+    },
+    {
+      "src": "/privacy(?:\\.html)?",
+      "dest": "/public/privacy.html"
+    },
+    {
+      "src": "/app/?",
+      "dest": "/public/app/index.html",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; font-src 'none'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors https://web.telegram.org https://*.telegram.org",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "src": "/app/((?:app|core|views|today|chat|companion|wardrobe)\\.js|app\\.css)",
+      "dest": "/public/app/$1",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; font-src 'none'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors https://web.telegram.org https://*.telegram.org",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "src": "/app/art/(clear|cloudy|rain|snow|fog|storm|night|gull)\\.webp",
+      "dest": "/public/app/art/$1.webp",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "src": "/app/icons3d/((?:w_(?:sun|cloud|rain|moon|sunset)|s_(?:physics|english|econ|bio|maths|chem|football|form|event|german|tok|core|pshe)|x_(?:mail|tasks|week|hanger|announce)))\\.webp",
+      "dest": "/public/app/icons3d/$1.webp",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "src": "/app/mascot/((?:idle|thinking|done|lesson-soon|evening|welcome|listening|notes|travel|tea|rain|cold|sunny)(?:-still)?)\\.webp",
+      "dest": "/public/app/mascot/$1.webp",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "public, max-age=604800"
+      }
+    },
+    {
+      "src": "/api/(morning|telegram|app|remind|task|tick)",
+      "dest": "/api/$1.py"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/public/404.html"
+    }
+  ]
+}

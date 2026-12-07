@@ -1,0 +1,20 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+token.json
+# personal data
+.state/
+# tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vercel/
+.coverage
+.vercel
+.env*
+
+/dashboard/private/
